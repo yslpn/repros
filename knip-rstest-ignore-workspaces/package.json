@@ -1,0 +1,12 @@
+{
+  "name": "knip-rstest-ignore-workspaces-repro",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "knip": "knip --include unlisted"
+  },
+  "devDependencies": {
+    "@rstest/core": "0.12.6",
+    "knip": "6.48.0"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "name": "ignored-app",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "@formatjs/unplugin": "1.2.22",
+    "@rstest/core": "0.12.6"
+  }
+}
