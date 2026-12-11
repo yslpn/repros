@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Motion popup animation</title>
+<script src="https://cdn.jsdelivr.net/npm/motion@15.0.2/dist/motion.js"></script>
+<button id="open">Open popup</button>
+<script>
+  document.querySelector("#open").onclick = () => {
+    const popup = window.open("", "_blank", "popup,width=480,height=240");
+    if (!popup) return;
+    popup.document.title = "Motion popup";
+    popup.document.body.innerHTML = '<button>Animate</button> <output>0</output><p></p>';
+    const output = popup.document.querySelector("output");
+
+    popup.document.querySelector("button").onclick = () => {
+      popup.document.querySelector("p").textContent =
+        "At click: opener " + document.visibilityState +
+        ", popup " + popup.document.visibilityState;
+      output.value = "0";
+      Motion.animate(0, 100, {
+        duration: 0.35,
+        onUpdate: value => { output.value = value.toFixed(1); }
+      });
+    };
+  };
+</script>
+</html>
